@@ -2,6 +2,8 @@ Class is a library imported from http://lua-users.org/wiki/SimpleLuaClasses
 
 Using class works as follows:
 
+## Definition
+
 ```lua
 --- (Sub-Class call)
 ---
@@ -13,6 +15,20 @@ local class = function(base, init) end
 ---
 --- @param init function The constructor function, passing the instance as the first argument.
 local class = function(init) end
+```
+
+## Methods
+```lua
+--- @param type table The defined class object.
+--- 
+--- @return boolean True if the class-instance object is of the type.
+function class:is_a(type) end
+
+--- @param ins table The class-instance object to initialize.
+--- @param args ... Any arguments provided to the constructor.
+--- 
+--- @return void
+function class:init(ins, args) end
 ```
 
 ## Example: Animals
