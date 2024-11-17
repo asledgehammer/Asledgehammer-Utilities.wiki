@@ -27,6 +27,9 @@ local packet = Packet(module, command, data);
 To send the packet from client to server, use this:
 
 ```lua
+--- Sends the packet to the server.
+--- 
+--- @return void
 packet:sendToServer();
 ```
 
@@ -34,24 +37,39 @@ Pretty simple, right? Sending players packets from the server is also simple:
 - player - The IsoPlayer object of the player.
 
 ```lua
-packet:sendToPlayer(isoPlayer);
+--- Sends the packet to a player.
+--- 
+--- @param player IsoPlayer The player to send the packet.
+--- 
+--- @return void
+packet:sendToPlayer(player);
 ```
 
 ## Encryption
 Packet exists not only to store information that could be sent multiple times. Encryption is also supported for packets. This keeps other mods and compromised clients using hacks from sniffing out their contents. 
 
-Encryption for Packet-support has two options:
-- **PRIORITY_IMMEDIATE** - The packet is processed immediately in one tick. For larger packets this could freeze the game somewhat.
-- **PRIORITY_NORMAL** - (Default) The packet is processed over a period of ticks using a coroutine. For larger packets this is ideal as the game doesn't freeze.
-
 - **key** - The key required to encrypt & decrypt the packet.
 - **callback** - The function called once the packet is fully processed. 
     > **NOTE**: The Packet object is passed as the first parameter to the callback function.
-- **options** - (Optional) A Lua table with the argument **priority** that's either `Packet.PRIORITY_IMMEDIATE` or `Packet.PRIORITY_NORMAL`
-
+- **options** - (Optional) A Lua table with the argument **priority** that's either:
+    - **PRIORITY_IMMEDIATE** - The packet is processed immediately in one tick. For larger packets this could freeze the game somewhat.
+    - **PRIORITY_NORMAL** - `Default` The packet is processed over a period of ticks
+using a coroutine. For larger packets this is ideal as the game doesn't freeze.
 ```lua
+
+--- @param key string The key to encrypt the packet.
+--- @param callback fun(packet: Packet): void The function called once the packet is encrypted.
+--- @param options { priority: 0 | 1 } | nil (Optional) Options for processing the packet.
+--- 
+--- @return void
 packet:encrypt(key, callback, options);
-packet:decrypt(key, callback, options);
+
+--- @param key string The key to decrypt the packet.
+--- @param callback fun(packet: Packet): void The function called once the packet is decrypted.
+--- @param options { priority: 0 | 1 } | nil (Optional) Options for processing the packet.
+--- 
+--- @return void
+packet:decrypt(key, callback);
 ```
 
 > **NOTE**: Make sure to take care in keeping your keys safe. If your key is known, other mods can read your data!
