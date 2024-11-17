@@ -40,7 +40,7 @@ Primitive is a library I wrote while experimenting with ways to write encryption
 - `MIN_VALUE` - The minimum-possible value of the number.
 - `MAX_VALUE` - The maximum-possible value of the number.
 
-Example
+## Example: Overflow Addition
 ```lua
 -- Import int8
 require 'asledgehammer/primitive/int8';
@@ -59,4 +59,27 @@ print(
     .. ', byte2=' .. tostring(byte2) 
     .. ', byte3=' .. tostring(byte3)
 );
+```
+
+# TableNumber
+TableNumber is a utility class that wraps Lua number values and handles them as table-stored values. This is to work with the primitive library above. We'll need to know if the value is a table and if this is specifically a table-wrapped number to handle it properly in the metatable.
+
+## Methods
+
+```lua
+--- Returns the value from a TableNumber or number.
+--- 
+--- @param value number|table
+--- @param name string? (Default is 'value')
+---
+--- @return number The numeric value.
+TableNumber.getValue = function(value, name) end
+
+--- @param value table | number The value to check, either a numeric value or a table.
+function TableNumber.isTableNumber(value) end
+
+--- @param value table|number The value to test.
+---
+--- @return number The number of bits the value needs to store.
+function TableNumber.getBitCount(value) end
 ```
